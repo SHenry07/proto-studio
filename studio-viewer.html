@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原型设计台</title>
+</head>
+<body>
+  <main id="pluginPane">
+    <header class="file-bar topbar"><span aria-hidden="true" class="brand-mark">P</span><strong id="active-file-tab"></strong><span class="revision">预览版本 <span id="rev-num">0</span></span></header>
+    <dialog id="copy-dialog" aria-labelledby="copy-title">
+      <form method="dialog">
+        <strong id="copy-title">手动复制整批内容</strong>
+        <textarea id="copy-content" readonly aria-label="待复制的交办内容"></textarea>
+        <button>关闭</button>
+      </form>
+    </dialog>
+    <div class="workbench">
+      <section id="canvas-stage" data-mode="annotate" aria-label="原型画布">
+        <button id="btn-entry-pill" aria-expanded="false"><span id="entry-pill-title">页面</span><small id="entry-pill-sub"></small></button>
+        <div id="entry-popover" class="popover" hidden>
+          <div id="entry-screen-list"></div>
+          <div id="state-mini-row" role="group" aria-label="数据状态">
+            <button data-st="default">正常态</button><button data-st="empty">空状态</button><button data-st="error">异常态</button>
+          </div>
+        </div>
+        <button id="btn-reopen-rail" hidden>评论与检查 <span id="reopen-count"></span></button>
+        <div id="stage-world">
+          <div id="col-phone"><div class="artboard-caption">手机 <span>390 × 752</span></div><div id="artboard-phone" class="artboard"></div></div>
+          <div id="col-desktop"><div class="artboard-caption">桌面 <span>1280 × 800</span></div><div id="artboard-desktop" class="artboard"></div></div>
+        </div>
+        <p id="stage-status" role="status">正在读取原型…</p>
+        <div id="vp-popover" class="popover" hidden>
+          <button data-vp="dual">手机 390 + 桌面 1280</button><button data-vp="desktop">仅桌面 1280</button><button data-vp="phone">仅手机 390</button>
+        </div>
+        <nav id="bottom-dock" aria-label="画布工具栏">
+          <div class="mode-seg" role="group" aria-label="画布模式">
+            <button id="btn-mode-annotate" aria-pressed="true" title="标注">✎ <span>标注</span></button>
+            <button id="btn-mode-play" aria-pressed="false" title="演示">▷ <span>演示</span></button>
+          </div>
+          <button id="btn-dock-check" title="AI 自动检查页面设计问题">检查 <span id="dock-check-badge">0</span></button>
+          <button id="btn-dock-vp" title="切换画幅" aria-label="切换画幅" aria-expanded="false">▣</button>
+          <div class="zoom-ctrl" role="group" aria-label="画布缩放与归位">
+            <button id="btn-zoom-out" aria-label="缩小画布">−</button><button id="btn-zoom-reset" title="自适应居中">100%</button>
+            <button id="btn-zoom-in" aria-label="放大画布">+</button><button id="btn-zoom-fit" aria-label="居中归位画布">⟲</button>
+          </div>
+        </nav>
+        <div id="hover-outline" class="outline" hidden><span id="hover-badge"></span></div>
+        <div id="selected-outline" class="outline selected" hidden></div>
+        <div id="pick-card" class="popover" hidden>
+          <div class="pick-head"><strong id="pick-target-tag"></strong><button id="btn-pick-close" aria-label="关闭评论">×</button></div>
+          <div id="drill-group"><button id="btn-drill">⤴ 父容器</button></div>
+          <form id="pick-form"><input id="pick-input" aria-label="评论" placeholder="写下这处要改什么…" maxlength="1000" autocomplete="off">
+            <button id="btn-pick-submit" aria-label="确认评论" title="确认评论"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">✓</span></button>
+          </form>
+          <p id="pick-err" role="alert" hidden>评论不能为空</p>
+        </div>
+        <div id="studio-toast" role="status" hidden></div>
+      </section>
+      <aside id="review-rail" aria-label="评论与检查">
+        <div class="rail-tabs">
+          <div role="tablist" aria-label="审阅类型">
+            <button id="tab-comments" role="tab" aria-selected="true" aria-controls="rail-list">标注评论 <span id="tab-comments-count">0</span></button>
+            <button id="tab-check" role="tab" aria-selected="false" aria-controls="rail-list">AI 检查 <span id="tab-check-count">0</span></button>
+          </div>
+          <button id="btn-collapse-rail" title="收起侧栏" aria-label="收起侧栏">▸</button>
+        </div>
+        <div class="rail-subbar"><span id="rail-subbar-text"></span><button id="btn-complete-all" hidden>✓ 全部完成</button><button id="btn-rerun-ai-check" hidden>↻ 重新检查</button></div>
+        <div id="rail-list" role="tabpanel" aria-labelledby="tab-comments"></div>
+        <div class="rail-foot"><button id="btn-handoff-agent" disabled><span id="btn-handoff-label">交给智能体</span></button><button id="btn-stage-composer" disabled>填入输入框 / 剪贴板</button></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
